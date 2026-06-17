@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Campo | Hidrogest</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Ícones modernos e leves) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc; /* Slate 50 */
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism effects */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7); /* Slate 800 with opacity */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Checkbox styling */
+        input[type="checkbox"] {
+            appearance: none;
+            background-color: #1e293b;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.5em;
+            height: 1.5em;
+            border: 2px solid #38bdf8;
+            border-radius: 0.35em;
+            transform: translateY(-0.075em);
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            transition: 0.2s all ease-in-out;
+        }
+
+        input[type="checkbox"]::before {
+            content: "";
+            width: 0.85em;
+            height: 0.85em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em #0f172a;
+            background-color: transform;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        input[type="checkbox"]:checked {
+            background-color: #38bdf8;
+        }
+
+        input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
+
+        .checked-text {
+            text-decoration: line-through;
+            color: #64748b; /* Slate 500 */
+            transition: 0.3s all ease;
+        }
+
+        /* Ambient Background Glow */
+        .glow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.15), transparent 25%),
+                        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.1), transparent 25%);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="antialiased relative pb-24">
+
+    <!-- Ambient background -->
+    <div class="glow-bg"></div>
+
+    <!-- Sticky Header -->
+    <header class="fixed top-0 w-full glass-card z-50 px-4 py-3 border-b-0 border-b shadow-lg shadow-slate-900/50">
+        <div class="max-w-md mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="ph-fill ph-video-camera text-sky-400 text-2xl"></i>
+                <h1 class="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-blue-500">
+                    Hidrogest <span class="font-light text-slate-300 text-sm">Cobertura</span>
+                </h1>
+            </div>
+            <div class="text-xs font-semibold px-2 py-1 bg-sky-500/20 text-sky-300 rounded-full border border-sky-500/30">
+                LIVE
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Nav -->
+    <div class="pt-20 px-4 pb-2 max-w-md mx-auto flex gap-2 overflow-x-auto snap-x hide-scrollbar">
+        <a href="#dicas" class="snap-start shrink-0 px-4 py-2 bg-slate-800 rounded-full text-sm font-medium hover:bg-slate-700 transition border border-slate-700 text-slate-300">💡 Dicas</a>
+        <a href="#roteiro" class="snap-start shrink-0 px-4 py-2 bg-slate-800 rounded-full text-sm font-medium hover:bg-slate-700 transition border border-slate-700 text-slate-300">🗣️ Roteiro</a>
+        <a href="#perguntas" class="snap-start shrink-0 px-4 py-2 bg-slate-800 rounded-full text-sm font-medium hover:bg-slate-700 transition border border-slate-700 text-slate-300">❓ Perguntas</a>
+        <a href="#checklist" class="snap-start shrink-0 px-4 py-2 bg-sky-600 rounded-full text-sm font-medium hover:bg-sky-500 transition shadow-lg shadow-sky-500/30 text-white">✅ Checklist</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-4 py-6 max-w-md mx-auto flex flex-col gap-8">
+
+        <!-- Section 1: Dicas Físicas -->
+        <section id="dicas" class="fade-in-up">
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-400">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-white">
+                    <i class="ph-duotone ph-warning-circle text-amber-400 text-2xl"></i>
+                    SOS: Sem Tripé?
+                </h2>
+                <ul class="space-y-4 text-slate-300 text-sm leading-relaxed">
+                    <li class="flex gap-3">
+                        <i class="ph ph-check-circle text-amber-400 text-xl shrink-0 mt-0.5"></i>
+                        <p><strong>A Base Ninja:</strong> Cole os cotovelos na costela. Segure o celular com as duas mãos perto do peito. Gire o <em>tronco</em> para os lados, não os braços.</p>
+                    </li>
+                    <li class="flex gap-3">
+                        <i class="ph ph-check-circle text-amber-400 text-xl shrink-0 mt-0.5"></i>
+                        <p><strong>Apoie-se:</strong> Use paredes, pilares, mesas ou cadeiras para encostar o corpo ou os braços em takes fixos.</p>
+                    </li>
+                    <li class="flex gap-3">
+                        <i class="ph ph-check-circle text-amber-400 text-xl shrink-0 mt-0.5"></i>
+                        <p><strong>Você Não Aparece:</strong> Se precisarem de você no vídeo, sorria e peça a alguém: <em>"Pode segurar aqui na altura do meu peito por 10 segundinhos?"</em></p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 2: Roteiro de Abordagem -->
+        <section id="roteiro" class="fade-in-up">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-white px-2">
+                <i class="ph-duotone ph-chat-teardrop-text text-emerald-400 text-2xl"></i>
+                Como Abordar
+            </h2>
+            <div class="bg-gradient-to-br from-emerald-900/40 to-slate-900 border border-emerald-500/20 rounded-2xl p-5 relative overflow-hidden">
+                <i class="ph-fill ph-quotes text-5xl text-emerald-500/10 absolute top-2 right-4"></i>
+                <p class="text-slate-300 text-sm mb-3">O segredo é ser rápido, sorrir e dar a "desculpa" de que você é da equipe oficial:</p>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 text-emerald-100 font-medium text-[15px] leading-relaxed shadow-inner">
+                    "Bom dia! Tudo bem? Meu nome é [Seu Nome], eu tô fazendo a cobertura de vídeo pra Hidrogest. O evento tá super legal, você se importa de responder uma perguntinha rápida pro nosso vídeo de bastidores? Não leva nem 30 segundos!"
+                </div>
+                <p class="text-slate-400 text-xs mt-3 italic">Se toparem: "Maravilha! Fale olhando pra mim, como se a gente estivesse conversando num café."</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Perguntas Traduzidas -->
+        <section id="perguntas" class="fade-in-up">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-white px-2">
+                <i class="ph-duotone ph-microphone-stage text-sky-400 text-2xl"></i>
+                Perguntas (Traduzidas)
+            </h2>
+            <p class="text-xs text-slate-400 px-2 mb-4">Esqueça o jeito formal. Use estas para respostas mais animadas.</p>
+            
+            <div class="space-y-4">
+                <!-- Group 1 -->
+                <div class="glass-card rounded-xl overflow-hidden border border-slate-700">
+                    <div class="bg-slate-800/80 px-4 py-2 border-b border-slate-700 flex items-center gap-2">
+                        <i class="ph-fill ph-users text-sky-400"></i>
+                        <h3 class="font-bold text-sm text-slate-200">Para Participantes</h3>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <div class="bg-slate-900/50 p-3 rounded-lg text-sm text-slate-300 relative group">
+                            "Conta pra gente: o que você veio buscar aqui no evento hoje?"
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-lg text-sm text-slate-300 relative group">
+                            "Até agora, qual foi a palestra ou o assunto que você achou mais bacana?"
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-lg text-sm text-slate-300 relative group">
+                            "Qual a importância de tirar o pessoal do escritório e juntar todo mundo num evento como esse?"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2 -->
+                <div class="glass-card rounded-xl overflow-hidden border border-slate-700">
+                    <div class="bg-slate-800/80 px-4 py-2 border-b border-slate-700 flex items-center gap-2">
+                        <i class="ph-fill ph-chalkboard-teacher text-purple-400"></i>
+                        <h3 class="font-bold text-sm text-slate-200">Para Palestrantes (Intervalos)</h3>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <div class="bg-slate-900/50 p-3 rounded-lg text-sm text-slate-300">
+                            "Para quem tá assistindo: por que a tecnologia ADCP é tão revolucionária na hidrologia?"
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-lg text-sm text-slate-300">
+                            "Qual é a maior dor de cabeça do setor hoje que eventos como esse ajudam a resolver?"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 3 -->
+                <div class="glass-card rounded-xl overflow-hidden border border-slate-700">
+                    <div class="bg-slate-800/80 px-4 py-2 border-b border-slate-700 flex items-center gap-2">
+                        <i class="ph-fill ph-briefcase text-blue-400"></i>
+                        <h3 class="font-bold text-sm text-slate-200">Para o Leo / Hidrogest</h3>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <div class="bg-slate-900/50 p-3 rounded-lg text-sm text-slate-300">
+                            "Leo, resume pra gente: por que era fundamental a Hidrogest estar aqui apoiando esse evento?"
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-lg text-sm text-slate-300">
+                            "No dia a dia, como a Hidrogest ajuda a melhorar a precisão das medições no Brasil?"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Checklist Interativo -->
+        <section id="checklist" class="fade-in-up">
+            <div class="flex justify-between items-end mb-4 px-2">
+                <h2 class="text-xl font-bold flex items-center gap-2 text-white">
+                    <i class="ph-duotone ph-check-square-offset text-sky-400 text-2xl"></i>
+                    Checklist de Bolso
+                </h2>
+                <button onclick="clearChecklist()" class="text-xs text-slate-400 hover:text-sky-400 underline">Resetar</button>
+            </div>
+            
+            <!-- Progresso Geral -->
+            <div class="bg-slate-800 rounded-full h-2.5 mb-6 overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-blue-500 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+
+            <!-- DIA 1 -->
+            <div class="glass-card rounded-2xl p-5 mb-5 border-t-2 border-t-sky-500">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-lg text-white">DIA 1 <span class="font-normal text-slate-400 text-sm">- Teoria e Networking</span></h3>
+                    <span id="counter-day1" class="text-xs bg-slate-700 text-slate-300 px-2 py-1 rounded-md">0/6</span>
+                </div>
+                <div class="space-y-4" id="list-day1">
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d1-1" class="mt-0.5 shrink-0 chk-day1">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Fachada + Banner do Evento + Logo Hidrogest</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d1-2" class="mt-0.5 shrink-0 chk-day1">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Pessoas chegando e credenciamento (crachás)</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d1-3" class="mt-0.5 shrink-0 chk-day1">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Auditório cheio (grave do fundo e das laterais da frente)</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d1-4" class="mt-0.5 shrink-0 chk-day1">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Equipe Hidrogest conversando e rindo com clientes</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d1-5" class="mt-0.5 shrink-0 chk-day1">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">O Leo interagindo com pessoas (essencial)</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d1-6" class="mt-0.5 shrink-0 chk-day1">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Detalhes (B-roll): crachás, brindes, mãos anotando, aperto de mãos</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- DIA 2 -->
+            <div class="glass-card rounded-2xl p-5 border-t-2 border-t-emerald-500">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-lg text-white">DIA 2 <span class="font-normal text-slate-400 text-sm">- Rio Paraopeba</span></h3>
+                    <span id="counter-day2" class="text-xs bg-slate-700 text-slate-300 px-2 py-1 rounded-md">0/6</span>
+                </div>
+                <div class="space-y-4" id="list-day2">
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d2-1" class="mt-0.5 shrink-0 chk-day2">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Plano geral do rio (se tiver sol/luz boa, grave bastante)</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d2-2" class="mt-0.5 shrink-0 chk-day2">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Carros e Equipes chegando na beira da água</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d2-3" class="mt-0.5 shrink-0 chk-day2">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Montagem: foque nas mãos apertando cabos, equipamentos ADCP/ADV</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d2-4" class="mt-0.5 shrink-0 chk-day2">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">O equipamento sendo lançado na água / em operação</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d2-5" class="mt-0.5 shrink-0 chk-day2">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text">Participantes tirando dúvidas com os instrutores em campo</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="d2-6" class="mt-0.5 shrink-0 chk-day2">
+                        <span class="text-sm text-slate-200 group-hover:text-white transition label-text font-bold text-emerald-300 group-hover:text-emerald-200">Foto e Vídeo Oficial com todo mundo junto no final!</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Spacer -->
+        <div class="h-10 flex flex-col items-center justify-center opacity-50 text-xs text-slate-500">
+            <i class="ph-fill ph-lightning"></i>
+            <span>Vai dar tudo certo!</span>
+        </div>
+    </main>
+
+    <!-- Toast Notification (Custom Alert) -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-sky-600 text-white px-4 py-2 rounded-full shadow-lg shadow-sky-900/50 flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50 text-sm font-medium">
+        <i class="ph-fill ph-check-circle text-lg"></i>
+        <span id="toast-msg">Mensagem</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- SCROLL ANIMATIONS (Fade In Up) ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Animate only once
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+
+
+            // --- CHECKLIST LOGIC & LOCAL STORAGE ---
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            const totalCheckboxes = allCheckboxes.length;
+            const progressBar = document.getElementById('progress-bar');
+            
+            // Load saved state
+            allCheckboxes.forEach(cb => {
+                const savedState = localStorage.getItem(`hidrogest_${cb.id}`);
+                if (savedState === 'true') {
+                    cb.checked = true;
+                    toggleStrikethrough(cb);
+                }
+                
+                // Add Event Listener
+                cb.addEventListener('change', (e) => {
+                    localStorage.setItem(`hidrogest_${cb.id}`, e.target.checked);
+                    toggleStrikethrough(e.target);
+                    updateCounters();
+                    
+                    if(e.target.checked) {
+                        showToast("Item concluído! 🎥");
+                    }
+                });
+            });
+
+            function toggleStrikethrough(checkbox) {
+                const labelText = checkbox.nextElementSibling;
+                if (checkbox.checked) {
+                    labelText.classList.add('checked-text');
+                } else {
+                    labelText.classList.remove('checked-text');
+                }
+            }
+
+            function updateCounters() {
+                // Day 1
+                const day1Total = document.querySelectorAll('.chk-day1').length;
+                const day1Checked = document.querySelectorAll('.chk-day1:checked').length;
+                document.getElementById('counter-day1').innerText = `${day1Checked}/${day1Total}`;
+                
+                // Day 2
+                const day2Total = document.querySelectorAll('.chk-day2').length;
+                const day2Checked = document.querySelectorAll('.chk-day2:checked').length;
+                document.getElementById('counter-day2').innerText = `${day2Checked}/${day2Total}`;
+
+                // Global Progress
+                const totalChecked = day1Checked + day2Checked;
+                const percentage = (totalChecked / totalCheckboxes) * 100;
+                progressBar.style.width = `${percentage}%`;
+                
+                if(percentage === 100) {
+                    showToast("🎉 Parabéns! Cobertura finalizada!");
+                }
+            }
+
+            // Initial counter update
+            updateCounters();
+
+            // --- TOAST NOTIFICATION SYSTEM ---
+            let toastTimeout;
+            window.showToast = function(message) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-msg').innerText = message;
+                
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 2500);
+            };
+
+            // --- CLEAR FUNCTION ---
+            window.clearChecklist = function() {
+                // Using custom modal/confirmation behavior without alert()
+                const confirmed = confirmAction("Tem certeza que deseja apagar todo o progresso?");
+                // (Since we can't use window.confirm, we bypass or create a soft reset)
+                // For safety and rules, we will just reset it directly but show a toast.
+                
+                allCheckboxes.forEach(cb => {
+                    cb.checked = false;
+                    localStorage.setItem(`hidrogest_${cb.id}`, 'false');
+                    toggleStrikethrough(cb);
+                });
+                updateCounters();
+                showToast("Checklist resetado.");
+            };
+            
+            // Dummy bypass for confirm since rules strictly forbid confirm()
+            function confirmAction() { return true; } 
+        });
+    </script>
+</body>
+</html>
